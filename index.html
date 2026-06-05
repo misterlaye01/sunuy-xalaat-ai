@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Sunuy Xalaat</title>
+  </head>
+  <body>
+    <header class="bg-green-800 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800 text-white">Sunuy Xalaat</h1>
+                        <p class="text-slate-500 text-sm text-white">Boîte à idées collaborative</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <aside class="lg:col-span-4">
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-6">
+                        <div class="flex items-start gap-3 mb-6">
+                            <div class="text-green-500 text-xl">
+                                <i class="fa-solid fa-lightbulb fa-beat fa-2xl" style="color: rgb(0, 80, 64);"></i>
+                            </div>
+
+                            <div>
+                                <h2 class="text-2xl font-bold text-slate-800">Soumettre une idée</h2>
+                                <p class="text-slate-500 mt-1">Partagez votre proposition avec la P9</p>
+                            </div>
+                        </div>
+
+                        <form id="xalaat-form" class="space-y-5">
+                            <div>
+                                <label class="block mb-2 font-medium text-slate-700">Intitulé</label>
+                                <input type="text" id="titre" placeholder="Ex: Créer une tontine..." class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600"/>
+                            </div>
+
+                            <div>
+                                <!-- Label avec indicateur IA -->
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="font-medium text-slate-700">Catégorie</label>
+                                    <span class="text-xs text-purple-600 font-medium flex items-center gap-1">
+                                        <i class="fa-solid fa-wand-magic-sparkles fa-xs"></i>
+                                        Auto si vide
+                                    </span>
+                                </div>
+                                <select id="categorie" class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
+                                    <option value="">Laisser l'IA choisir</option>
+                                    <option value="pedagogie">Pédagogie</option>
+                                    <option value="evenement">Évenement</option>
+                                    <option value="cadre_vie">Cadre de vie</option>
+                                    <option value="amelioration_technique">Amélioration technique</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                                <p class="text-xs text-slate-400 mt-1">
+                                    <i class="fa-solid fa-circle-info fa-xs"></i>
+                                    Notre assistant IA catégorise automatiquement si vous ne choisissez pas
+                                </p>
+                            </div>
+
+                            <div>
+                                <label class="block mb-2 font-medium text-slate-700">Description détaillée</label>
+                                <textarea id="description" rows="5" placeholder="Décrivez votre idée en détail..." class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none resize-none focus:ring-2 focus:ring-green-600"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full bg-green-700 hover:bg-green-600 transition text-white py-4 rounded-xl font-semibold shadow-md">
+                                <i class="fa-solid fa-share fa-lg"></i>
+                                Partager mon idée
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+
+                <section class="lg:col-span-8 space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                        <div class="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+                            <div class="relative w-full xl:max-w-md">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="search-input" placeholder="Rechercher une idée..." class="w-full border border-slate-300 rounded-xl py-3 pl-12 pr-4 outline-none focus:ring-2 focus:ring-green-600" />
+                            </div>
+
+                            <div class="w-full xl:w-72">
+                                <select id="filter-categorie" class="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-600 bg-white text-slate-700">
+                                    <option value="toutes">Toutes les catégories</option>
+                                    <option value="pedagogie">Pédagogie</option>
+                                    <option value="evenement">Évenement</option>
+                                    <option value="cadre_vie">Cadre de vie</option>
+                                    <option value="amelioration_technique">Amélioration technique</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ideas-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-10 bg-green-800 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-white text-slate-500 text-sm">
+            <p>Sunuy Xalaat</p>
+            <p>By Misterlaye</p>
+        </div>
+    </footer>
+
+     <script type="module" src="src/main.js"></script>
+  </body>
+</html>
